@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+﻿@import 'tailwindcss';
 
 @theme {
   --color-space: #05070b;
@@ -9,7 +9,7 @@
   --color-glow: #6fa8ff;
 
   --font-display: 'Instrument Serif', 'Times New Roman', serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -44,3 +44,4 @@
     }
   }
 }
+
