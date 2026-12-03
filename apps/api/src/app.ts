@@ -1,6 +1,8 @@
 import cors from 'cors'
 import express from 'express'
 import helmet from 'helmet'
+import { errorHandler, notFoundHandler } from './errors.js'
+import { reservationsRouter } from './reservations/router.js'
 
 export function createApp() {
   const app = express()
@@ -12,6 +14,11 @@ export function createApp() {
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' })
   })
+
+  app.use('/api/reservations', reservationsRouter)
+
+  app.use(notFoundHandler)
+  app.use(errorHandler)
 
   return app
 }
