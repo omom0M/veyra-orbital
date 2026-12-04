@@ -62,10 +62,8 @@ export function Footer() {
 
       <p
         aria-hidden
-        className="pointer-events-none px-6 text-center font-display text-[clamp(3.5rem,17vw,16rem)] leading-[0.8] tracking-[-0.03em] whitespace-nowrap text-ink/[0.06] select-none"
-      >
-        Veyra Orbital
-      </p>
+        className="pointer-events-none px-6 text-center font-display text-[clamp(3.5rem,17vw,16rem)] leading-[0.8] tracking-[-0.03em] whitespace-nowrap text-ink/[0.06] select-none before:content-['Veyra_Orbital']"
+      />
 
       <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-2 px-6 py-8 text-xs text-muted md:flex-row md:justify-between md:px-12">
         <p>Veyra Orbital is a fictional company, created for a design exercise.</p>

@@ -1,8 +1,11 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Nav } from './components/Nav'
 import { ScrollManager } from './components/ScrollManager'
 import { Home } from './pages/Home'
-import { Reserve } from './pages/Reserve'
+
+// The form pulls in react-hook-form and zod, which the landing page never needs.
+const Reserve = lazy(() => import('./pages/Reserve').then((m) => ({ default: m.Reserve })))
 
 export default function App() {
   return (
@@ -17,7 +20,14 @@ export default function App() {
       <Nav />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/reserve" element={<Reserve />} />
+        <Route
+          path="/reserve"
+          element={
+            <Suspense fallback={<main id="main" className="min-h-svh" />}>
+              <Reserve />
+            </Suspense>
+          }
+        />
       </Routes>
     </BrowserRouter>
   )

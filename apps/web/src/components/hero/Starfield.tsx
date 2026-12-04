@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react'
 type Star = { x: number; y: number; radius: number; base: number; speed: number; phase: number }
 
 function createStars(width: number, height: number): Star[] {
-  const count = Math.min(260, Math.floor((width * height) / 6000))
+  const count = Math.min(180, Math.floor((width * height) / 8000))
 
   return Array.from({ length: count }, () => ({
     x: Math.random() * width,
@@ -58,8 +58,13 @@ export function Starfield() {
       draw(0)
     }
 
+    // A slow twinkle does not need 60fps; ~30fps halves the main-thread cost on weak phones.
+    let lastDraw = 0
     function tick(time: number) {
-      if (visible) draw(time)
+      if (visible && time - lastDraw >= 33) {
+        lastDraw = time
+        draw(time)
+      }
       frame = requestAnimationFrame(tick)
     }
 

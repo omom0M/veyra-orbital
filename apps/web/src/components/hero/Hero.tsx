@@ -35,7 +35,7 @@ export function Hero() {
         <h1 className="font-display text-[clamp(3.75rem,min(10vw,15vh),9.5rem)] leading-[0.95] tracking-[-0.02em]">
           {headlineLines.map((line, index) => (
             <span key={index} className="block">
-              <RevealWords words={line} delay={0.5 + index * 0.27} />
+              <RevealWords words={line} delay={0.2 + index * 0.27} />
             </span>
           ))}
         </h1>
