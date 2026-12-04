@@ -3,12 +3,19 @@ import { validationError } from '../errors.js'
 import { insertReservation } from './repository.js'
 import { reservationSchema } from './schema.js'
 
-export const reservationsRouter = Router()
+type InsertReservation = typeof insertReservation
 
-reservationsRouter.post('/', async (req, res) => {
-  const parsed = reservationSchema.safeParse(req.body)
-  if (!parsed.success) throw validationError(parsed.error)
+// The insert is injectable so the HTTP layer can be tested without a database.
+export function createReservationsRouter(insert: InsertReservation = insertReservation) {
+  const router = Router()
 
-  const reference = await insertReservation(parsed.data)
-  res.status(201).json({ reference })
-})
+  router.post('/', async (req, res) => {
+    const parsed = reservationSchema.safeParse(req.body)
+    if (!parsed.success) throw validationError(parsed.error)
+
+    const reference = await insert(parsed.data)
+    res.status(201).json({ reference })
+  })
+
+  return router
+}

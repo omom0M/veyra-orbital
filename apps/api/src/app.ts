@@ -3,9 +3,11 @@ import express from 'express'
 import helmet from 'helmet'
 import { errorHandler, notFoundHandler } from './errors.js'
 import { createWriteLimiter } from './rate-limit.js'
-import { reservationsRouter } from './reservations/router.js'
+import { createReservationsRouter } from './reservations/router.js'
 
-export function createApp() {
+type AppDeps = { insertReservation?: Parameters<typeof createReservationsRouter>[0] }
+
+export function createApp({ insertReservation }: AppDeps = {}) {
   const app = express()
 
   // Railway sits behind one proxy; without this every request looks like the same IP.
@@ -20,7 +22,7 @@ export function createApp() {
   })
 
   app.post('/api/reservations', createWriteLimiter())
-  app.use('/api/reservations', reservationsRouter)
+  app.use('/api/reservations', createReservationsRouter(insertReservation))
 
   app.use(notFoundHandler)
   app.use(errorHandler)
