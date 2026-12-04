@@ -14,7 +14,7 @@ export function Nav() {
 
   return (
     <motion.header
-      className="fixed inset-x-0 top-0 z-50"
+      className="fixed inset-x-0 top-0 z-50 bg-linear-to-b from-space via-space/70 to-transparent"
       initial={reduce ? false : { opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1.2, delay: 2.2, ease: easeOutExpo }}
