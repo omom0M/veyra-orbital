@@ -24,6 +24,12 @@ export function startSmoothScroll() {
   }
 }
 
+// Pinned sections add spacer height that ScrollTrigger only measures on refresh,
+// so anything that scrolls to an element must refresh first.
+export function refreshScroll() {
+  ScrollTrigger.refresh()
+}
+
 export function scrollToTarget(target: HTMLElement | number) {
   if (instance) {
     instance.scrollTo(target, { duration: 1.4 })
