@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
+import { Link } from 'react-router'
 import { easeOutExpo } from '../../lib/motion'
 import { RevealWords } from '../ui/RevealWords'
 import { EarthLimb } from './EarthLimb'
@@ -45,18 +46,16 @@ export function Hero() {
         </motion.p>
 
         <motion.div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" {...fadeUp(1.8)}>
-          <a
-            href="/reserve"
+          <Link to="/reserve"
             className="rounded-full bg-ink px-8 py-4 text-sm tracking-[0.08em] text-space transition-colors duration-500 hover:bg-sunrise"
           >
             Reserve a seat
-          </a>
-          <a
-            href="#journey"
+          </Link>
+          <Link to="/#journey"
             className="text-sm tracking-[0.08em] text-muted transition-colors duration-500 hover:text-ink"
           >
             Explore the journey
-          </a>
+          </Link>
         </motion.div>
       </div>
 
@@ -80,3 +79,4 @@ export function Hero() {
     </section>
   )
 }
+
