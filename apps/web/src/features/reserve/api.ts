@@ -1,4 +1,15 @@
+import { z } from 'zod'
 import type { ReservationValues } from './schema'
+
+// The API's two response shapes. Parsing them (instead of reading an `any`) means a
+// malformed response becomes a handled error rather than a crash.
+const successSchema = z.object({ reference: z.string() })
+const errorSchema = z.object({
+  error: z.object({
+    message: z.string(),
+    fields: z.record(z.string(), z.string()).optional(),
+  }),
+})
 
 const API_URL = import.meta.env.VITE_API_URL ?? ''
 
@@ -31,16 +42,18 @@ export async function submitReservation(values: ReservationValues): Promise<stri
     )
   }
 
-  const data = await response.json().catch(() => null)
+  const body: unknown = await response.json().catch(() => null)
 
-  if (response.ok && typeof data?.reference === 'string') return data.reference
+  const success = successSchema.safeParse(body)
+  if (response.ok && success.success) return success.data.reference
 
+  const failure = errorSchema.safeParse(body)
   const kind: ReservationErrorKind =
     response.status === 400 ? 'validation' : response.status === 429 ? 'rate-limit' : 'server'
 
   throw new ReservationError(
-    data?.error?.message ?? 'Something went wrong on our side. Please try again.',
+    failure.success ? failure.data.error.message : 'Something went wrong on our side. Please try again.',
     kind,
-    data?.error?.fields,
+    failure.success ? failure.data.error.fields : undefined,
   )
 }

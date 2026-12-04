@@ -29,8 +29,16 @@ export const notFoundHandler: RequestHandler = (_req, res) => {
   res.status(404).json({ error: { code: 'not_found', message: 'Route not found' } })
 }
 
+// Express types the error argument as `any`; body-parser errors are plain objects with a `type`.
+function bodyParserErrorType(error: unknown) {
+  if (typeof error === 'object' && error !== null && 'type' in error && typeof error.type === 'string') {
+    return error.type
+  }
+  return undefined
+}
+
 // Body-parser errors carry a `type`; anything unknown is a 500 with no details leaked.
-export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
+export const errorHandler: ErrorRequestHandler = (error: unknown, _req, res, _next) => {
   if (error instanceof ApiError) {
     res.status(error.status).json({
       error: { code: error.code, message: error.message, fields: error.fields },
@@ -38,12 +46,14 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     return
   }
 
-  if (error?.type === 'entity.parse.failed') {
+  const type = bodyParserErrorType(error)
+
+  if (type === 'entity.parse.failed') {
     res.status(400).json({ error: { code: 'invalid_json', message: 'Request body is not valid JSON' } })
     return
   }
 
-  if (error?.type === 'entity.too.large') {
+  if (type === 'entity.too.large') {
     res.status(413).json({ error: { code: 'payload_too_large', message: 'Request body is too large' } })
     return
   }
