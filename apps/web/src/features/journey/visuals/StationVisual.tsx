@@ -42,7 +42,7 @@ export function StationVisual() {
 
       <div
         data-station
-        className="absolute top-[20%] left-1/2 w-[min(94vw,1000px)] -translate-x-1/2"
+        className="absolute top-[15%] right-4 w-[58vw] md:top-[18%] md:right-auto md:left-[66%] md:w-[min(56vw,820px)] md:-translate-x-1/2"
       >
         <svg viewBox="0 0 800 400" fill="none" className="h-auto w-full">
           <g stroke="currentColor" strokeWidth="1.25" className="text-ink/70">
