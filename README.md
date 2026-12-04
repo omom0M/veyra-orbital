@@ -64,6 +64,7 @@ Other commands:
 ```bash
 npm run build                 # build web and api
 npm run lint -w apps/web
+npm run test -w apps/api      # API tests on Node's built-in runner, no database needed
 ```
 
 ## Project structure
@@ -104,5 +105,6 @@ apps/
 - The Earth is procedural, so continents are not real geography and the place labels are generic.
 - The "views" in the station section are gradients, not photography.
 - The main bundle is about 190 KB gzipped (React, router, Motion, GSAP, Lenis). Lighthouse mobile performance is moderate under throttling; accessibility, best practices and SEO score 100.
-- There are no automated tests yet.
+- Tests cover the API only (validation, error shapes, CORS, rate limit); the web app has none yet.
+- Reservations are not protected against duplicate submissions.
 - The pinned journey has not been tested on iOS Safari.
