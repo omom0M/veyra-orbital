@@ -93,9 +93,13 @@ export const planetFragmentShader = /* glsl */ `
     color += vec3(0.6, 0.72, 0.95) * glint;
 
     // City lights on the dark side of the land.
-    float lights = smoothstep(0.62, 0.76, fbm(p * 40.0));
-    lights *= land * (1.0 - ice) * smoothstep(0.3, 0.5, moisture + 0.2);
-    color += vec3(1.0, 0.78, 0.45) * lights * (1.0 - day) * 1.3;
+    // Skipped on the lit side: the noise below is the most expensive part of this shader.
+    if (day < 0.98) {
+      float cities = noise(p * 48.0) * 0.6 + noise(p * 96.0) * 0.4;
+      float lights = smoothstep(0.6, 0.72, cities);
+      lights *= land * (1.0 - ice) * smoothstep(0.3, 0.5, moisture + 0.2);
+      color += vec3(1.0, 0.78, 0.45) * lights * (1.0 - day) * 1.3;
+    }
 
     float rim = pow(1.0 - max(dot(n, viewDir), 0.0), 3.0);
     color += vec3(0.25, 0.5, 1.0) * rim * (0.2 + 0.8 * day) * 0.6;

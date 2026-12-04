@@ -2,6 +2,7 @@ import { useReducedMotion } from 'motion/react'
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { Reveal } from '../../components/ui/Reveal'
 import { SectionHeader } from '../../components/ui/SectionHeader'
+import { useInViewport } from '../../lib/useInViewport'
 import { useNearViewport } from '../../lib/useNearViewport'
 import { hasWebGL } from '../../lib/webgl'
 import { PLACES, placeRotation } from './places'
@@ -26,7 +27,8 @@ function StaticEarth() {
 
 export function EarthSection() {
   const reduce = useReducedMotion()
-  const { ref, near } = useNearViewport<HTMLDivElement>('400px')
+  const { ref: nearRef, near } = useNearViewport<HTMLDivElement>('400px')
+  const { ref: viewRef, inView } = useInViewport<HTMLDivElement>('100px')
   const webgl = useMemo(() => hasWebGL(), [])
 
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -83,14 +85,18 @@ export function EarthSection() {
 
         <div>
           <div
-            ref={ref}
+            ref={(node) => {
+              nearRef.current = node
+              viewRef.current = node
+            }}
             role="img"
             aria-label="An interactive 3D model of the Earth with the station in orbit. Drag to rotate, or use the places on the left."
             className="relative mx-auto aspect-square w-full max-w-[760px] [mask-image:radial-gradient(circle,black_56%,transparent_71%)]"
           >
             {near && webgl ? (
               <Suspense fallback={<StaticEarth />}>
-                <EarthScene animated={!reduce} target={target} />
+                {/* Off-screen the canvas drops to on-demand rendering, so scrolling past it costs nothing. */}
+                <EarthScene animated={!reduce && inView} target={target} />
               </Suspense>
             ) : (
               <StaticEarth />

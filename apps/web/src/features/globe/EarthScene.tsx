@@ -13,7 +13,7 @@ type EarthSceneProps = {
 // Default export so the whole three.js bundle can be loaded with React.lazy.
 export default function EarthScene({ animated, target }: EarthSceneProps) {
   const isMobile = window.innerWidth < 768
-  const maxPixelRatio = isMobile ? 1.3 : 1.75
+  const maxPixelRatio = isMobile ? 1.25 : 1.5
   // Closer on small screens so the planet fills the narrow canvas.
   const cameraZ = isMobile ? 3.65 : 3.9
 
