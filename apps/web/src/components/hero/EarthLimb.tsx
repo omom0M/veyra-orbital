@@ -23,7 +23,7 @@ export function EarthLimb() {
       />
 
       <motion.div
-        className="absolute top-[24%] left-[64%] h-[24vh] w-[56vw] -translate-x-1/2"
+        className="absolute top-[24%] left-[64%] h-[24vh] w-[max(56vw,26rem)] -translate-x-1/2"
         style={{
           background:
             'radial-gradient(ellipse at center, rgba(255, 236, 205, 1) 0%, rgba(255, 170, 90, 0.75) 14%, rgba(242, 130, 60, 0.28) 38%, rgba(242, 130, 60, 0) 68%)',

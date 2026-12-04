@@ -26,7 +26,7 @@ export function Nav() {
           Veyra <span className="text-muted">Orbital</span>
         </a>
 
-        <ul className="hidden items-center gap-10 md:flex">
+        <ul className="hidden items-center gap-10 lg:flex">
           {links.map((link) => (
             <li key={link.href}>
               <a

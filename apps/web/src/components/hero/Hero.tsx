@@ -28,10 +28,10 @@ export function Hero() {
           className="mb-8 text-xs tracking-[0.3em] text-sunrise uppercase"
           {...fadeUp(0.3)}
         >
-          Private orbital stays · First flights 2031
+          <span className="hidden sm:inline">Private orbital stays · </span>First flights 2031
         </motion.p>
 
-        <h1 className="font-display text-[clamp(3.25rem,min(10vw,15vh),9.5rem)] leading-[0.95] tracking-[-0.02em]">
+        <h1 className="font-display text-[clamp(3.75rem,min(10vw,15vh),9.5rem)] leading-[0.95] tracking-[-0.02em]">
           {headlineLines.map((line, index) => (
             <span key={index} className="block">
               <RevealWords words={line} delay={0.5 + index * 0.27} />
