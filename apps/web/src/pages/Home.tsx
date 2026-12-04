@@ -9,7 +9,7 @@ import { Station } from '../features/station/Station'
 export function Home() {
   return (
     <>
-      <main>
+      <main id="main">
         <Hero />
         <Journey />
         <EarthSection />
