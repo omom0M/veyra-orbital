@@ -1,3 +1,19 @@
+// City lights as [x%, y%, radius px], clustered the way real cities are.
+const CITY_LIGHTS = [
+  [28, 78, 1.6], [31, 81, 1], [34, 77, 1.2], [26, 84, 1], [38, 86, 1.4],
+  [52, 70, 2], [55, 73, 1.2], [58, 69, 1], [49, 74, 1.2], [53, 77, 1],
+  [68, 86, 2], [71, 83, 1.2], [73, 88, 1], [65, 90, 1.2], [76, 85, 1],
+  [82, 76, 1.2], [85, 81, 1], [42, 91, 1], [18, 88, 1], [60, 82, 1],
+] as const
+
+const NIGHT_SIDE_BACKGROUND = [
+  ...CITY_LIGHTS.map(
+    ([x, y, r]) =>
+      `radial-gradient(circle at ${x}% ${y}%, rgba(255, 222, 165, 0.95) 0 ${r}px, transparent ${r + 1.5}px)`,
+  ),
+  'radial-gradient(ellipse 100% 50% at 50% 110%, rgba(30, 60, 110, 0.7) 0%, #05070b 75%)',
+].join(', ')
+
 export const VIEWS = [
   {
     title: 'First light',
@@ -8,8 +24,7 @@ export const VIEWS = [
   {
     title: 'The night side',
     caption: 'Cities drawn in light across a dark, quiet planet.',
-    background:
-      'radial-gradient(circle at 30% 78%, rgba(255, 220, 160, 0.9) 0 1.5px, transparent 2.5px), radial-gradient(circle at 62% 70%, rgba(255, 220, 160, 0.8) 0 1.5px, transparent 2.5px), radial-gradient(circle at 48% 86%, rgba(255, 220, 160, 0.9) 0 2px, transparent 3px), radial-gradient(circle at 72% 90%, rgba(255, 220, 160, 0.7) 0 1.5px, transparent 2.5px), radial-gradient(ellipse 100% 50% at 50% 110%, rgba(30, 60, 110, 0.7) 0%, #05070b 75%)',
+    background: NIGHT_SIDE_BACKGROUND,
   },
   {
     title: 'Aurora',
