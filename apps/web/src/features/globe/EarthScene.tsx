@@ -1,7 +1,8 @@
 import { Canvas } from '@react-three/fiber'
-import { Globe, SUN_DIRECTION } from './Globe'
+import { Globe } from './Globe'
 import { OrbitingStation } from './OrbitingStation'
 import { Stars } from './Stars'
+import { SUN_DIRECTION } from './sun'
 import type { GlobeTarget } from './useGlobeControls'
 
 type EarthSceneProps = {

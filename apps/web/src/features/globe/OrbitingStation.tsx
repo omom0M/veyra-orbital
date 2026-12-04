@@ -5,7 +5,14 @@ import type { Group } from 'three'
 const ORBIT_RADIUS = 1.34
 const ORBIT_SPEED = 0.16 // radians per second
 
-const metal = { color: '#cfd6e2', metalness: 0.6, roughness: 0.4 } as const
+// A touch of emissive keeps the station readable when it passes over the dark side.
+const metal = {
+  color: '#e4e9f2',
+  metalness: 0.5,
+  roughness: 0.45,
+  emissive: '#1c2a47',
+  emissiveIntensity: 0.8,
+} as const
 
 // A small station on an inclined orbit, drawn from simple boxes to match the line art in the journey.
 export function OrbitingStation({ animated }: { animated: boolean }) {
@@ -23,7 +30,7 @@ export function OrbitingStation({ animated }: { animated: boolean }) {
       </mesh>
 
       <group ref={orbit} rotation={[0, 1.2, 0]}>
-        <group position={[ORBIT_RADIUS, 0, 0]} rotation={[0, 0.4, 0.2]}>
+        <group position={[ORBIT_RADIUS, 0, 0]} rotation={[0, 0.4, 0.2]} scale={1.7}>
           <mesh>
             <boxGeometry args={[0.2, 0.01, 0.01]} />
             <meshStandardMaterial {...metal} />

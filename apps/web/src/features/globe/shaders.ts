@@ -84,8 +84,8 @@ export const planetFragmentShader = /* glsl */ `
     vec3 color = surface * (0.035 + 1.15 * max(sunlight, 0.0));
 
     // Warm band along the terminator, where the sun is rising or setting.
-    float twilight = exp(-pow(sunlight * 5.0, 2.0));
-    color += vec3(1.0, 0.5, 0.2) * twilight * 0.28 * (0.4 + land);
+    float twilight = exp(-pow(sunlight * 9.0, 2.0));
+    color += vec3(1.0, 0.5, 0.2) * twilight * 0.2 * (0.3 + land);
 
     // Sun glint on open water.
     vec3 reflected = reflect(-uSun, n);
@@ -117,8 +117,8 @@ export const cloudFragmentShader = /* glsl */ `
     vec3 p = normalize(vPos);
     vec3 n = normalize(vNormalW);
 
-    float density = fbm(p * 3.2 + vec3(uTime * 0.015, 0.0, 0.0) + 7.0);
-    float alpha = smoothstep(0.54, 0.78, density);
+    float density = fbm(p * 4.2 + vec3(uTime * 0.015, 0.0, 0.0) + 7.0);
+    float alpha = smoothstep(0.58, 0.8, density);
 
     float day = smoothstep(-0.15, 0.35, dot(n, uSun));
     vec3 color = vec3(0.95, 0.97, 1.0) * (0.06 + 1.05 * day);
@@ -145,6 +145,6 @@ export const atmosphereFragmentShader = /* glsl */ `
     vec3 color = mix(vec3(0.12, 0.2, 0.45), vec3(0.3, 0.58, 1.0), lit);
     color += vec3(1.0, 0.55, 0.25) * exp(-pow(dot(normalize(vPos), uSun) * 4.0, 2.0)) * 0.35;
 
-    gl_FragColor = vec4(color * intensity * 1.6, intensity);
+    gl_FragColor = vec4(color * intensity * 2.4, intensity);
   }
 `

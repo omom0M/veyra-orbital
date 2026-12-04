@@ -1,16 +1,14 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
-import { AdditiveBlending, BackSide, ShaderMaterial, Vector3, type Group } from 'three'
+import { AdditiveBlending, BackSide, ShaderMaterial, type Group } from 'three'
 import {
   atmosphereFragmentShader,
   cloudFragmentShader,
   planetFragmentShader,
   vertexShader,
 } from './shaders'
+import { SUN_DIRECTION } from './sun'
 import { useGlobeControls, type GlobeTarget } from './useGlobeControls'
-
-// Fixed sun, up and to the right: the lit side faces the viewer, the terminator sits left of centre.
-export const SUN_DIRECTION = new Vector3(1, 0.25, 0.6).normalize()
 
 type GlobeProps = {
   animated: boolean
